@@ -1,0 +1,10 @@
+RewriteEngine On
+RewriteBase /
+
+# Allow existing files/folders
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Important: Preserve Supabase access_token in URL
+RewriteRule . /index.html [QSA,L]
